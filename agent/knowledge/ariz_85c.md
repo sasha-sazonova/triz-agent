@@ -27,7 +27,7 @@ ARIZ-85C contains **9 parts**, each with multiple sub-steps. This file abstracts
 
 ## Part 4 — Mobilise and apply substance-field resources
 
-4.1 Try **separation in space, time, condition, system levels** (see `separation_principles.md`).
+4.1 Try the **separation strategies** — two documented variants that must not be mixed: Litvin (space, time, relation, system level, Satisfy, Bypass) and Zlotin/Zusman (Space, Time, on Condition, parts and whole, Transition to Alternative System) — with the applicability check for each (see `separation_principles.md`).
 4.2 Apply the **76 Standard Solutions** (see `76_standard_solutions.md`) to the Su-Field model in OZ.
 4.3 Use **smart substances**: ferromagnetic particles + field, capillary substances, foams, phase-changing media.
 4.4 Use the *empty* resource: introduce a **void** where a substance was expected.

@@ -9,7 +9,7 @@
 WS="$TRIZ_WORKSPACE"
 sessions_spawn({
   "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
-  "task": "Прочитай ${WS}/craft/CONTRADICTION_MINER_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/01_task.md\nСправочник: ${WS}/knowledge/39_parameters.yaml\nСохрани: ${WS}/projects/<задача>/02_contradiction.md"
+  "task": "Прочитай ${WS}/craft/CONTRADICTION_MINER_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/01_task.md — в нём блоки FRONTEND: «Мини-описание системы» и «Функциональная модель»; используй их, не перестраивай. Поиск конфликта — ${WS}/methods/FRONTEND.md ШАГ 3 (путь A: RCA+ с типами N/N+P/NC/P; путь B: H/I/E).\nСправочник: ${WS}/knowledge/39_parameters.yaml; ${WS}/knowledge/separation_principles.md (ФП в полной форме)\nСохрани ЦЕЛИКОМ: ${WS}/projects/<задача>/02_contradiction.md — с блоками «Функциональная модель», «Дерево причин RCA+ | Разбор H/I/E», «Выбранное противоречие», «ФП в полной форме». Не решай."
 })
 ```
 
@@ -17,7 +17,7 @@ sessions_spawn({
 ```
 sessions_spawn({
   "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
-  "task": "Прочитай ${WS}/craft/PRINCIPLE_SELECTOR_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/02_contradiction.md (+ 03_ikr.md, если есть)\nБаза: ${WS}/knowledge/{40_principles.yaml, contradiction_matrix.csv}\nСохрани: ${WS}/projects/<задача>/04_principles.md"
+  "task": "Прочитай ${WS}/craft/PRINCIPLE_SELECTOR_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/02_contradiction.md; ОБЯЗАТЕЛЬНО ${WS}/projects/<задача>/03_ikr.md (таблица разделений — из неё первые принципы)\nБаза: ${WS}/knowledge/{separation_principles.md, 40_principles.yaml, contradiction_matrix.csv}; матрица: python3 ${WS}/scripts/matrix_lookup.py <imp> <wors>\nСохрани: ${WS}/projects/<задача>/04_principles.md — раздел «Разделения ФП» первым, у каждого принципа источник (разделение | матрица | вне матрицы)"
 })
 ```
 
@@ -25,7 +25,7 @@ sessions_spawn({
 ```
 sessions_spawn({
   "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
-  "task": "Прочитай ${WS}/craft/EFFECTS_LOOKUP_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/{01_task,02_contradiction}.md\nБаза эффектов: ${WS}/knowledge/effects_database.json\nСохрани: ${WS}/projects/<задача>/04a_effects.md"
+  "task": "Прочитай ${WS}/craft/EFFECTS_LOOKUP_AGENT.md и следуй ему.\nВход: ${WS}/projects/<задача>/{01_task,02_contradiction,03_ikr}.md (если 03 есть)\nБаза эффектов (107): ${WS}/knowledge/effects_database.json; запрос по функции: python3 ${WS}/scripts/effects_lookup.py --function \"<глагол + объект>\"\nСохрани: ${WS}/projects/<задача>/04a_effects.md"
 })
 ```
 
@@ -76,6 +76,9 @@ sessions_spawn({
 ```bash
 python3 ${WS}/scripts/matrix_lookup.py <improving> <worsening>
 python3 ${WS}/scripts/matrix_lookup.py --find "weight"
+# Matrix 2003 (отдельный набор из 48 параметров — не смешивать с 39):
+python3 ${WS}/scripts/matrix_lookup.py <improving> <worsening> --m2003
+python3 ${WS}/scripts/matrix_lookup.py --find "precision" --m2003
 ```
 
 ## Локальная адаптация (локальный контур, 2026-09-30)

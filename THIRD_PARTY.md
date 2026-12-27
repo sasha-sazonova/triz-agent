@@ -57,7 +57,37 @@ attributed to their authors; this repository does not claim authorship of TRIZ.
   `dipole.js` / `dipole-light.js` include portions of the kit code.
 - **License text:** [`LICENSES/MIT-anatomy.txt`](LICENSES/MIT-anatomy.txt).
 
-## 5. External search APIs
+## 5. triz-skills
+
+- **Project:** triz-skills — TRIZ Skills for Claude and ChatGPT, a plugin marketplace
+  with two plugins, `technical-triz` and `business-triz`.
+- **Maintainer:** Truinorva; individual skills carry the authors named in the
+  header comment of each `SKILL.md` (Jens Traeger, Tanasak Pheunghua, Robert
+  Adunka, Ece Oezbey, Horst Nähler). Upstream of most skills:
+  <https://github.com/jenson500/triz-prompt-engineering> (MIT).
+- **License:** MIT (Copyright (c) 2025–2026 truinorva and the individual authors
+  named in the header comment of each SKILL.md).
+- **Repository:** <https://github.com/truinorva/triz-skills> — commit
+  `11cdf716206bcf65b67802742afa9443c2e04bae` (v1.2.0).
+- **What is used here** (adapted: translated and restructured for this
+  pipeline; the upstream `SKILL.md` files are not vendored):
+  - Matrix 2003, 2256 cells verbatim — `agent/knowledge/matrix_2003.csv`,
+    `agent/knowledge/matrix_2003_parameters.yaml`;
+  - separation strategies (Litvin; Zlotin/Zusman) with the applicability
+    check — `agent/knowledge/separation_principles.md`;
+  - six resource types, IFR with X, operators A–F and 7A–7J —
+    `agent/knowledge/resource_analysis.md`;
+  - function-analysis rules, Mini-ISQ, RCA+ — `agent/methods/FRONTEND.md`;
+  - perception mapping, solutions at system levels — `agent/methods/BUSINESS.md`.
+  Method names remain attributed to their authors: RCA+ to Valeri Souchkov,
+  Perception Mapping to Darrell Mann, the strategy→principle assignment to
+  S. Litvin (1993) and Zlotin/Zusman.
+- **Not taken:** `agent/knowledge/76_standard_solutions.md` keeps its own
+  edition (Salamatov 1999; Mann 2002), which numbers standards differently
+  from the Adunka edition used upstream; see section 1.
+- **License text:** [`LICENSES/MIT-triz-skills.txt`](LICENSES/MIT-triz-skills.txt).
+
+## 6. External search APIs
 
 The agent's search adapters use public APIs. Their terms of service apply to
 the corresponding requests; no API keys are stored in this repository. The
@@ -73,7 +103,7 @@ working environment and are not vendored here.
 | Crossref | Journal metadata and DOIs | <https://www.crossref.org> |
 | Semantic Scholar | Citation-aware paper search | <https://www.semanticscholar.org/product/api> |
 
-## 6. Python dependencies
+## 7. Python dependencies
 
 - **PyYAML 6.x** — MIT License (Copyright (c) 2017–2021 Ingy döt Net;
   2006–2016 Kirill Simonov). Used by `agent/eval/run_eval.py` and `agent/scripts/complete_principles.py`;
@@ -82,7 +112,7 @@ working environment and are not vendored here.
 - **Repository:** <https://github.com/yaml/pyyaml>
 - **License text:** [`LICENSES/MIT-PyYAML.txt`](LICENSES/MIT-PyYAML.txt).
 
-## 7. Case material
+## 8. Case material
 
 The C4 “Differential dipole (Ormia)” page is an illustrative case, not a
 measurement report. The concept has a **CONSIDER (32)** verdict in the track B

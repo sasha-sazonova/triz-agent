@@ -5,27 +5,53 @@
 ```bash
 # Матрица противоречий: какие принципы рекомендованы на пару параметров
 python3 scripts/matrix_lookup.py 9 19        # improving=9 worsening=19
-python3 scripts/matrix_lookup.py --find "speed"   # по имени (EN); --find температура (RU)
+python3 scripts/matrix_lookup.py --find "speed"   # найти номер параметра по имени
 
-# База эффектов (107 записей): поиск по функции/принципу/имени
+# Matrix 2003 — ВТОРОЙ, отдельный источник: 48 параметров (не 39!). Смешивать нельзя.
+python3 scripts/matrix_lookup.py 3 14 --m2003          # improving=3 worsening=14 в наборе из 48
+python3 scripts/matrix_lookup.py --find precision --m2003
+python3 scripts/matrix_lookup.py --list --m2003        # все 48 параметров
+# Без --m2003 номера 40–48 отвергаются. Пара из 39 НЕ означает то же в 48: номер 14 там «Speed», а не «Strength».
+# Когда использовать: пара помечена [приближение] → посмотреть как второе мнение, с пометкой [Matrix 2003].
+
+# База эффектов (107 записей): поиск по функции/принципу/имени/домену
 python3 scripts/effects_lookup.py --function "измерить малые перемещения"
-python3 scripts/effects_lookup.py --principle 35
-python3 scripts/effects_lookup.py --selftest
+python3 scripts/effects_lookup.py --principle 35      # эффекты, реализующие принцип №35
+python3 scripts/effects_lookup.py --find лейденфрост  # по имени/алиасу (RU/EN)
+python3 scripts/effects_lookup.py --selftest          # проверка базы (25 запросов, зачёт ≥70% top-3)
+python3 scripts/effects_lookup.py --function "перемещать"   # RU-синонимы понимаются (словарь расширен 2026-12-26)
 
 # Файлы базы:
 # knowledge/39_parameters.yaml, 40_principles.yaml,
-# knowledge/contradiction_matrix.csv, knowledge/effects_database.json
+# knowledge/contradiction_matrix.csv, knowledge/effects_database.json,
+# knowledge/matrix_2003.csv, matrix_2003_parameters.yaml ( источник Matrix 2003),
+# knowledge/separation_principles.md (разделения ФП: Литвин + Злотин/Зусман + проверка применимости),
+# knowledge/resource_analysis.md (6 типов ресурсов, ИКР с X, операторы A–F и 7A–7J, приоритет),
+# knowledge/THIRD_PARTY.md (атрибуция заимствований, MIT)
 ```
 Матрицу и номера параметров НЕ вспоминать по памяти — только скриптом/файлом.
-Эффекты искать по ФУНКЦИИ (--function): 13-функционная таксономия, числа/границы
-в каждой записи. Few-shot эталон LITE-прохода — methods/fewshot_lite.md.
+База эффектов (расширена 2026-10-29, 15→107): у каждой записи name/name_ru,
+function_tags (13 функций: перемещать, измерять, разделять и др.), quantitative
+(числа), limits (границы применимости), проверяемый источник. При решении задачи
+— искать по ФУНКЦИИ (`--function`); при Su-Field-диагнозе «перемещать/смешивать/
+разделять/менять фазу» флюидные эффекты искать первыми; кейсы —
+`eval/cases/effects-functions.yaml`.
+Терминология двуязычная (2026-10-30): у 39 параметров и 40 принципов есть
+канонические `name_ru`/`description_ru` (по «ТвКТН»/АРИЗ-85В; варианты изданий
+сверены) — `matrix_lookup.py --find температура` ищет и по-русски.
+Словарь `effects_lookup` (2026-12-26): ключи — основы слов RU/EN + фразовые исключения
+(«измерить давление» не даёт тег «создать поле»); канонические названия тегов всегда дают свой тег.
+Протокол «до противоречия» (этапы 0–1): `methods/FRONTEND.md`. Атрибуция заимствований из
+truinorva/triz-skills (MIT): `knowledge/THIRD_PARTY.md`.
+Few-shot эталон: `methods/fewshot_lite.md` (закалка штампов, пара 14→13) — сверяться с ним
+при первом LITE-проходе и при споре о формате отчёта.
 
 ## Skills поиска (после M4)
 
 | Skill | Источники | Язык запроса | Лимиты / ключи |
 |---|---|---|---|
 | `science-search` | Semantic Scholar, arXiv, Crossref | EN | **работает БЕЗ ключей** (S2-ключ лишь повышает лимит: без него частые 429 → скрипт сам уходит на arXiv/Crossref). ВСЕГДА запускай научный поиск |
-| `patent-search` | EPO OPS (квота/нед), USPTO ODP, Онлайн Роспатент | EN / EN / RU | **требуют ключей** (пока нет → честная запись в 06a + субагент-ресёрчер/веб ppubs/FIPS) |
+| `patent-search` | EPO OPS (квота/нед), USPTO ODP, Роспатент (Поисковая платформа) | EN / EN / RU | (2026-10-30, тестовый доступ: `--source rospatent`, qn-поиск RU+IPC); USPTO без ключа → EPO OPS покрывает США + веб ppubs |
 
 Нормализованный вывод любого поиска (единый JSON):
 `{title, abstract, year, source, url, classes[], relevance}`

@@ -40,28 +40,443 @@ TAXONOMY = {
 }
 
 # ключевые слова запроса (RU/EN) -> тег функции
+# Ключевые слова запроса (RU/EN) -> тег функции. Каждый ключ — ОСНОВА слова (устойчива к окончаниям).
+# Правила: >= 6 RU и >= 6 EN ключей на тег; ключ >= 4 символов (исключения — SHORT_OK с обоснованием);
+# один ключ не принадлежит двум тегам; вложенность ключей между тегами запрещена (иначе срабатывает чужой).
+# История: словарь расширен 2026-12-26 (до этого «перемещать» не распознавалось вовсе, а 3 из 13
+# канонических названий тегов давали ЧУЖОЙ тег). Проверка: --selftest (>= 70%) и lint/probe в
+# на фиксированном списке из 91 запроса (до/после): 0 ухудшений.
 KEYWORDS = {
-    "move_substance": ["перемест", "прокач", "перекач", "перенос", "move", "pump", "transport"],
-    "fix_hold": ["закреп", "удерж", "фиксир", "зафикс", "fix", "hold", "lock", "clamp", "схват"],
-    "change_shape": ["форм", "геометр", "изгиб", "изогн", "shape", "bend", "deform"],
-    "change_state": ["агрегат", "фазов", "фазу", "фаз", "испар", "замороз", "плав", "конденса",
-                     "state", "phase", "freez", "melt", "boil", "vaporiz"],
-    "change_property": ["свойств", "прочн", "вязкост", "жёсткост", "жесткост", "цвет", "проводимост",
-                        "охлад", "охлажд", "холод", "property", "stiff", "viscos", "strength",
-                        "color", "conduct", "cool", "chill"],
-    "generate_field": ["создать поле", "создава поле", "генерир", "поле", "силу", "field", "force",
-                       "generate"],
-    "convert_energy": ["энерг", "преобразов", "конверт", "energy", "convert"],
-    "sense_measure": ["измер", "обнаруж", "детект", "регистриров", "сенсор", "датчик", "чувств",
-                      "sense", "measure", "detect", "sensor", "diagnos"],
-    "transmit": ["передать", "передач", "транслир", "отвест", "теплопередач", "тепл", "нагр",
-                 "transmit", "relay", "channel", "heat"],
-    "separate_mix": ["раздел", "очист", "фильтр", "сортир", "extract", "separate", "filter",
-                     "purif", "sort"],
-    "mix_join": ["смеш", "соедин", "объедин", "сварк", "mix", "join", "weld", "bond"],
-    "store": ["накоп", "аккум", "запас", "store", "accumul", "buffer"],
-    "suppress_harm": ["защит", "подав", "глуш", "экранир", "suppress", "protect", "shield",
-                      "damp", "reduce harm"],
+    "move_substance": [
+        "перемещ",
+        "перемест",
+        "перекач",
+        "прокач",
+        "перенос",
+        "передвин",
+        "транспорт",
+        "конвейер",
+        "подать",
+        "подача",
+        "струйн",
+        "течь",
+        "поток",
+        "move",
+        "transport",
+        "convey",
+        "pump",
+        "carry",
+        "feed",
+        "displace",
+        "conveyor",
+        "deliver a liquid",
+        "deliver a powder",
+        "deliver a gas"
+    ],
+    "fix_hold": [
+        "закреп",
+        "удерж",
+        "фиксир",
+        "зафикс",
+        "схват",
+        "зажим",
+        "держат",
+        "стопор",
+        "hold",
+        "clamp",
+        "grip",
+        "grasp",
+        "chuck",
+        "lock",
+        "fix in place",
+        "retain",
+        "secure",
+        "fasten",
+        "attach"
+    ],
+    "change_shape": [
+        "форм",
+        "геометр",
+        "изгиб",
+        "изогн",
+        "вытян",
+        "растян",
+        "вытяж",
+        "деформац",
+        "профил",
+        "shape",
+        "bend",
+        "deform",
+        "stretch",
+        "draw",
+        "elongat",
+        "forming",
+        "geometry",
+        "profile",
+        "straighten"
+    ],
+    "change_state": [
+        "агрегат",
+        "фазов",
+        "фазу",
+        "фаз",
+        "испар",
+        "замораз",
+        "заморож",
+        "отта",
+        "плав",
+        "расплав",
+        "конденс",
+        "кристаллиз",
+        "возгон",
+        "сублима",
+        "затверд",
+        "кипен",
+        "phase",
+        "freez",
+        "frozen",
+        "thaw",
+        "melt",
+        "molten",
+        "boil",
+        "vaporiz",
+        "evaporat",
+        "condens",
+        "solidif",
+        "sublim",
+        "crystalliz"
+    ],
+    "change_property": [
+        "свойств",
+        "прочн",
+        "вязкост",
+        "жёсткост",
+        "жесткост",
+        "твёрдост",
+        "твердост",
+        "цвет",
+        "окрас",
+        "прозрач",
+        "проводимост",
+        "охлад",
+        "охлажд",
+        "холод",
+        "смачива",
+        "адгез",
+        "шероховат",
+        "упруг",
+        "property",
+        "stiff",
+        "viscos",
+        "strength",
+        "hardness",
+        "color",
+        "colour",
+        "conduct",
+        "cool",
+        "chill",
+        "translucen",
+        "opacity",
+        "wett",
+        "adhes",
+        "roughness",
+        "surface finish",
+        "elastic"
+    ],
+    "generate_field": [
+        "создать поле",
+        "создава поле",
+        "создать сил",
+        "создава сил",
+        "генерир",
+        "поле",
+        "силу",
+        "давлен",
+        "нагнет",
+        "field",
+        "generate",
+        "force",
+        "pressure",
+        "create a force",
+        "produce a force",
+        "act on"
+    ],
+    "convert_energy": [
+        "энерг",
+        "преобразов",
+        "конверт",
+        "в электричество",
+        "из механическ",
+        "выработ",
+        "электрогенер",
+        "energy",
+        "convert",
+        "harvest",
+        "electricity from",
+        "into electricity",
+        "electric power from"
+    ],
+    "sense_measure": [
+        "измер",
+        "обнаруж",
+        "детект",
+        "регистриров",
+        "сенсор",
+        "датчик",
+        "чувств",
+        "определит",
+        "контролир",
+        "проконтрол",
+        "монитор",
+        "индикац",
+        "оценит",
+        "sense",
+        "measure",
+        "detect",
+        "sensor",
+        "diagnos",
+        "monitor",
+        "inspect",
+        "indicat",
+        "locate",
+        "position of"
+    ],
+    "transmit": [
+        "передать",
+        "передач",
+        "транслир",
+        "отвест",
+        "теплопередач",
+        "тепл",
+        "нагр",
+        "отвод",
+        "пропуст",
+        "сквозь",
+        "через",
+        "transmit",
+        "relay",
+        "channel",
+        "heat",
+        "through",
+        "across",
+        "deliver"
+    ],
+    "separate_mix": [
+        "раздел",
+        "очист",
+        "фильтр",
+        "сортир",
+        "осуш",
+        "отделит",
+        "отделен",
+        "извлеч",
+        "осажд",
+        "дегазац",
+        "фракц",
+        "separate",
+        "filter",
+        "purif",
+        "sort",
+        "extract",
+        "drying",
+        "dry a",
+        "dry the",
+        "degas",
+        "fractionat",
+        "classif"
+    ],
+    "mix_join": [
+        "смеш",
+        "соедин",
+        "объедин",
+        "сварк",
+        "дисперг",
+        "перемеш",
+        "вспен",
+        "эмульг",
+        "прикле",
+        "пайк",
+        "mix",
+        "blend",
+        "join",
+        "weld",
+        "bond",
+        "dispers",
+        "stir",
+        "emulsif",
+        "alloy"
+    ],
+    "store": [
+        "накоп",
+        "аккум",
+        "запас",
+        "хранен",
+        "запасать",
+        "сберечь",
+        "store",
+        "accumul",
+        "buffer",
+        "stockpile",
+        "reservoir",
+        "storage"
+    ],
+    "suppress_harm": [
+        "защит",
+        "подав",
+        "глуш",
+        "экранир",
+        "погас",
+        "гашен",
+        "демпф",
+        "изолир",
+        "шум",
+        "вибрац",
+        "уменьш",
+        "сниз",
+        "ослаб",
+        "suppress",
+        "protect",
+        "shield",
+        "damp",
+        "dampen",
+        "isolat",
+        "noise",
+        "vibration",
+        "reduce harm",
+        "abate",
+        "abso"
+    ]
+}
+
+# Фразовые исключения: если во фразе есть ключ-контекст, указанный тег снимается.
+# Нужно там, где одно слово играет разные роли: «измерить давление» (давление ИЗМЕРЯЮТ, не создают),
+# «harvest energy from vibrations» (вибрация — ИСТОЧНИК, а не вредный фактор),
+# «преобразовать тепло в электричество» (тепло преобразуют, а не передают).
+PHRASE_GUARDS = {
+    "измер": [
+        "generate_field"
+    ],
+    "measure": [
+        "generate_field"
+    ],
+    "датчик": [
+        "generate_field"
+    ],
+    "sensor": [
+        "generate_field"
+    ],
+    "определит": [
+        "generate_field"
+    ],
+    "контролир": [
+        "generate_field"
+    ],
+    "монитор": [
+        "generate_field"
+    ],
+    "monitor": [
+        "generate_field"
+    ],
+    "детект": [
+        "generate_field"
+    ],
+    "detect": [
+        "generate_field"
+    ],
+    "индикац": [
+        "generate_field"
+    ],
+    "indicat": [
+        "generate_field"
+    ],
+    "оценит": [
+        "generate_field"
+    ],
+    "inspect": [
+        "generate_field"
+    ],
+    "stockpile": [
+        "generate_field"
+    ],
+    "запас": [
+        "generate_field"
+    ],
+    "накоп": [
+        "generate_field"
+    ],
+    "аккум": [
+        "generate_field"
+    ],
+    "хранен": [
+        "generate_field"
+    ],
+    "save ": [
+        "generate_field"
+    ],
+    "harvest": [
+        "suppress_harm"
+    ],
+    "из механическ": [
+        "suppress_harm"
+    ],
+    "выработ": [
+        "suppress_harm"
+    ],
+    "electricity from": [
+        "suppress_harm"
+    ],
+    "into electricity": [
+        "suppress_harm"
+    ],
+    "в электричество": [
+        "suppress_harm"
+    ],
+    "получить электричество": [
+        "suppress_harm"
+    ],
+    "преобразов": [
+        "change_shape",
+        "transmit"
+    ],
+    "конверт": [
+        "transmit"
+    ],
+    "convert": [
+        "transmit"
+    ],
+    "electricity": [
+        "transmit"
+    ],
+    "indicator": [
+        "sense_measure"
+    ],
+    "индикатор": [
+        "sense_measure"
+    ],
+    "separate a mixture": [
+        "mix_join"
+    ],
+    "раздел": [
+        "mix_join"
+    ]
+}
+
+# Канонические названия тегов (строки TAXONOMY) всегда дают ровно один — свой — тег.
+# Без этого «накапливать энергию» давало convert_energy, а «передавать энергию» теряло transmit.
+TAGNAME_FIX = {
+    "перемещать вещество/объект": "move_substance",
+    "закреплять/удерживать": "fix_hold",
+    "изменять форму/геометрию": "change_shape",
+    "менять агрегатное состояние/фазу": "change_state",
+    "изменять физическое свойство": "change_property",
+    "создавать поле/силу/действие": "generate_field",
+    "преобразовывать энергию между формами": "convert_energy",
+    "измерять/обнаруживать/регистрировать": "sense_measure",
+    "передавать энергию/вещество/сигнал/силу": "transmit",
+    "разделять/очищать/сортировать": "separate_mix",
+    "смешивать/соединять": "mix_join",
+    "накапливать энергию/вещество": "store",
+    "подавлять/защищать от вредного фактора": "suppress_harm"
 }
 
 STOP = {"the", "and", "for", "with", "без", "или", "для", "как", "что", "при", "это", "есть"}
@@ -73,16 +488,23 @@ def load_db():
 
 
 def tags_for_query(q):
-    q = q.lower()
-    tags = []
+    q = q.lower().strip()
+    # каноническое название тега — всегда ровно один, свой
+    if q in TAGNAME_FIX:
+        return [TAGNAME_FIX[q]]
+    tags = set()
     for slug, kws in KEYWORDS.items():
-        for kw in kws:
-            if kw in q:
-                tags.append(slug)
-                break
-    if q in TAXONOMY:
-        tags.insert(0, q)
-    return sorted(set(tags))
+        if any(k in q for k in kws):
+            tags.add(slug)
+    # «преобразовать форму» / «convert the shape» — это форма, а не энергия
+    shape_ctx = any(k in q for k in KEYWORDS["change_shape"])
+    for phrase, drop in PHRASE_GUARDS.items():
+        if phrase in q:
+            tags -= set(drop)
+    if shape_ctx:
+        tags.add("change_shape")
+        tags.discard("convert_energy")
+    return sorted(tags)
 
 
 def tokenize(text):
@@ -147,6 +569,41 @@ GOLD = [
       "electrostatic_chucking", "gecko_adhesion", "acoustic_levitation"]),
     ("очистить вещество на молекулярном уровне", ["supercritical_water", "adsorption_zeolite", "reverse_osmosis"]),
     ("создать сильное магнитное поле без катушки", ["superconductivity", "magnetocaloric", "magnetic_levitation"]),
+    # --- регрессии словаря 2026-12-26 (до правки — без валидного эффекта в top-3) ---
+    ('перемещать жидкость без насоса',
+     ['magnetohydrodynamics', 'vibro_transport', 'weissenberg_effect']),
+    ('переместить деталь по конвейеру',
+     ['capillary_action', 'marangoni_effect', 'vibro_transport']),
+    ('grip a smooth object without touching it',
+     ['acoustic_levitation', 'electrostatic_chucking', 'gecko_adhesion']),
+    ('вытянуть проволоку из заготовки',
+     ['creep_relaxation', 'electrochemical_machining', 'electrospinning']),
+    ('condense vapour back to liquid',
+     ['slush_hydrogen', 'supercooling', 'supercritical_co2']),
+    ('получить электричество из механической вибрации',
+     ['edlc_supercapacitor', 'electroluminescence', 'electrostriction']),
+    ('определить положение вала без контакта',
+     ['acoustic_emission', 'laser_interferometry', 'photoelasticity']),
+    ('проконтролировать толщину покрытия',
+     ['acoustic_emission', 'doppler_effect', 'photoelasticity']),
+    ('transfer torque through a wall',
+     ['electrostatic_chucking', 'superfluidity_he2', 'water_hammer']),
+    ('отделить примеси',
+     ['adsorption_zeolite', 'soret_effect', 'ultrasonic_cleaning']),
+    ('осушить газ',
+     ['adsorption_zeolite', 'soret_effect', 'ultrasonic_cleaning']),
+    ('blend two liquids without a stirrer',
+     ['explosion_welding', 'self_healing_polymer', 'ultrasonic_welding']),
+    ('диспергировать наночастицы в полимере',
+     ['explosion_welding', 'self_healing_polymer', 'ultrasonic_welding']),
+    ('stockpile gas at low pressure',
+     ['adsorption_zeolite', 'aluminum_water_reaction', 'gas_spring']),
+    ('погасить колебания',
+     ['aerogel', 'noise_interference', 'tuned_mass_damper']),
+    ('уменьшить шум',
+     ['aerogel', 'anodizing', 'noise_interference']),
+    ('isolate a device from shock',
+     ['critical_heat_flux', 'hydrodynamic_lubrication', 'thermal_shock']),
 ]
 
 

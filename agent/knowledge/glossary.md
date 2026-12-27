@@ -6,7 +6,7 @@ Short, operational definitions of TRIZ terms used in this skill. Where applicabl
 |------|------------|------------|
 | **TRIZ** | *Teoriya Resheniya Izobretatelskikh Zadach* — Theory of Inventive Problem Solving. A patent-derived methodology that resolves engineering contradictions algorithmically. | All |
 | **Technical contradiction (TC)** | A trade-off: improving parameter A degrades parameter B. Resolved via the Contradiction Matrix → 40 Inventive Principles. | `SKILL.md`, `40_principles.md`, `contradiction_matrix.json` |
-| **Physical contradiction (PC)** | A single element must exhibit two opposite properties. Resolved via separation in space / time / condition / system level. | `separation_principles.md` |
+| **Physical contradiction (PC)** | A single element must exhibit two opposite properties, each with a justification. Resolved via separation strategies — Litvin (space, time, relation, system level, Satisfy, Bypass) or Zlotin/Zusman (Space, Time, on Condition, parts and whole, Transition to Alternative System); never mix the two vocabularies. | `separation_principles.md` |
 | **Ideal Final Result (IFR)** | The hypothetical end-state where the required function is performed perfectly with zero added cost, complexity, or harm — by the system itself. The North Star of TRIZ. | `SKILL.md` step 1, `ariz_85c.md` part 3 |
 | **Ideality** | The figure-of-merit `(Σ useful functions) / (Σ harmful functions + Σ costs)`. TRIZ asserts that systems evolve toward higher ideality. | `SKILL.md` output section, `evolution_trends.md` trend 1 |
 | **39 Engineering Parameters** | Altshuller's standard taxonomy of system parameters (weight, length, temperature, reliability, etc.). Axes of the Contradiction Matrix. | `39_parameters.md` |
@@ -22,7 +22,7 @@ Short, operational definitions of TRIZ terms used in this skill. Where applicabl
 | **Internal resource** | An unused property of an existing system component (idle time, geometric features, byproducts). | `SKILL.md` step 5 |
 | **External resource** | An unused property of the environment (air, gravity, ambient temperature gradient, supersystem). | `SKILL.md` step 5 |
 | **Temporal resource** | Time before, during, or after the operation that can carry work (pre-process preparation, parallel operation, post-process recovery). | `SKILL.md` step 5 |
-| **Separation principle** | A meta-strategy for resolving a physical contradiction by placing the opposing properties on orthogonal axes (space / time / condition / system level). | `separation_principles.md` |
+| **Separation principle** | A strategy for resolving a physical contradiction by placing the opposing requirements where each is actually needed — in space, in time, by relation/condition, or by system level — subject to an applicability check. | `separation_principles.md` |
 | **Trends of Engineering System Evolution** | Eight statistically observed trajectories along which engineering systems evolve (increasing ideality, supersystem transition, micro-level, dynamisation, etc.). | `evolution_trends.md` |
 | **S-curve** | The performance-vs-time lifecycle of an engineering system: infancy → growth → maturity → decline. | `evolution_trends.md` |
 | **Convolution (свёртка)** | The trend of multi-component sub-systems collapsing into one multifunctional element. Trend 6. | `evolution_trends.md` |
