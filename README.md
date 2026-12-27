@@ -15,9 +15,11 @@ separate a contradiction in space, time, or structure.
 
 | Layer | What it does |
 |---|---|
-| **LITE** | Seven artifacts (`01_task` … `07_report`) with file-based gate control. Default cycle: 5–15 minutes. |
+| **LITE** | Seven artifacts (`01_task` … `07_report`) with file-based gate control. Stages 0–3 (problem → contradiction → IFR → principles) take about 12 minutes in one run with a per-stage time limit; a full cycle with critique and report takes longer. |
 | **DEEP / ARIZ-85C** | Nine parts of ARIZ-85C for cases where LITE stalls: resource model, information fund, problem redefinition, answer control. |
-| **Knowledge base** | 39 parameters, 40 principles, 1,190 contradiction pairs, 107 effects (function-indexed, bilingual), 76 standard solutions, 4 separation axes, 8 evolution trends. |
+| **Knowledge base** | 39 parameters, 40 principles, 1,190 contradiction pairs, 107 effects (function-indexed, bilingual), 76 standard solutions (Salamatov/Mann edition), Matrix 2003 as a separate 48-parameter source, physical-contradiction separation strategies in two variants (Litvin; Zlotin/Zusman) with an applicability check, resource analysis, 8 evolution trends. |
+| **FRONTEND** | A before-the-contradiction protocol for stages 0–1: mini system description, function model with its three rules, RCA+ cause tree. Results go into the existing artifacts; no new files, no questions beyond the limit. |
+| **BUSINESS** | A skeleton of the same route for organisational and process problems: same artifacts, its own entry point (perception mapping) and its own reading of the “physical validity” axis. No business matrix yet; tried on one problem. |
 | **Six craft roles** | Contradiction Miner, Principle Selector, Effects Lookup, Synectic, Critic, Patent Checker — one-shot subagents with clean context. |
 | **Research** | `science-search` (arXiv, Crossref, Semantic Scholar) and `patent-search` (EPO OPS, USPTO, Rospatent) adapters. |
 | **Quality** | Scorecard on five axes, traceability of every concept to a principle or effect, evaluation thresholds, archive and lessons. |
